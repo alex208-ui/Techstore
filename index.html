@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechStore</title>
+<style>
+body{margin:0;font-family:Arial;background:#f2f2f2;color:#222}
+header{background:#111;color:#fff;padding:16px;font-size:20px}
+nav{background:#222;padding:12px;display:flex;gap:16px}
+nav a{color:#fff;text-decoration:none;font-size:16px}
+.container{max-width:1200px;margin:0 auto;padding:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:#fff;padding:16px;border:1px solid #ddd}
+.card img{width:100%;height:180px;object-fit:cover}
+.price{font-size:18px;margin-top:8px;color:#008000}
+.btn{margin-top:8px;padding:8px 12px;background:#111;color:#fff;border:none;cursor:pointer}
+#cart{padding:16px}
+footer{background:#111;color:#fff;text-align:center;padding:16px;margin-top:20px}
+</style>
+</head>
+<body>
+<header>TechStore</header>
+<nav>
+<a href="index.html">Acasă</a>
+<a href="produse.html">Produse</a>
+<a href="#contact">Contact</a>
+<a href="#cos">Coș</a>
+</nav>
+<section id="acasa" class="container">
+<h2>Bine ai venit la TechStore</h2>
+<p>Magazin pentru componente PC: plăci video, procesoare, plăci de bază, RAM, SSD și surse.</p>
+</section>
+<section id="produse" class="container">
+<h2>Produse recente</h2>
+<div class="grid">
+<div class="card">
+<img src="https://via.placeholder.com/300x180.png?text=RTX+5090" alt="5090">
+<h3>RTX 5090 Gaming OC</h3>
+<p>16 GB GDDR7</p>
+<p class="price">9999 RON</p>
+<button class="btn" onclick="add('RTX 5090 Gaming OC')">Adaugă</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x180.png?text=RTX+5090" alt="5090">
+<h3>RTX 5090 Founders</h3>
+<p>16 GB GDDR7</p>
+<p class="price">10499 RON</p>
+<button class="btn" onclick="add('RTX 5090 Founders')">Adaugă</button>
+</div>
+<div class="card">
+<img src="https://via.placeholder.com/300x180.png?text=RTX+5080" alt="5080">
+<h3>RTX 5080 Ultra</h3>
+<p>12 GB GDDR7</p>
+<p class="price">6999 RON</p>
+<button class="btn" onclick="add('RTX 5080 Ultra')">Adaugă</button>
+</div>
+</div>
+<p><a href="produse.html">Vezi toate produsele</a></p>
+</section>
+<section id="contact" class="container">
+<h2>Contact</h2>
+<p>Email: suport@techstore.ro</p>
+<p>Telefon: 0712345678</p>
+</section>
+<section id="cos" class="container">
+<h2>Coș</h2>
+<ul id="cartList"></ul>
+</section>
+<footer>
+<p>TechStore 2025. Toate drepturile rezervate.</p>
+</footer>
+<script>
+function add(item){let cart=JSON.parse(localStorage.getItem('cart')||'[]');cart.push(item);localStorage.setItem('cart',JSON.stringify(cart));show()}
+function show(){let cart=JSON.parse(localStorage.getItem('cart')||'[]');let out='';cart.forEach(i=>out+=`<li>${i}</li>`);document.getElementById('cartList').innerHTML=out}
+show()
+</script>
+</body>
+</html>
